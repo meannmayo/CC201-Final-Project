@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IF-edge">
+    <meta name="viewport" content=width-device-width, initial-scale=1.0">
+    <title> final project website - contact </title>
+
+    <!-- font link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css"   
+
+    <!-- Editorial Serif Font for Home Heading -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head> 
+
+
+<body>
+
+    <header>
+        <!-- checkbox  for mobile menu and hamburger label-->
+        <input type="checkbox" name="" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+
+        <a href="#" class="logo">
+            <img src="images/Logo.jpg" alt="ChyFlowers Logo">
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="icons">
+            <a href="#" class="fas fa-heart"></a>
+            <a href="#" class="fas fa-shopping-cart"></a>
+            <a href="#" class="fas fa-user"></a>
+        </div>
+    </header>
+
+
+  
+
+<section class="contact-page" id="contact">
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h1>Contact Us &amp; <span>Place Your Order</span></h1>
+            <p class="lead-text">
+                If you have any questions, special requests, or need help with your order, feel free to get in touch with us. We'll be happy to assist you as soon as possible.
+            </p>
+         <div class="info-list">
+
+                <div class="info-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-details">
+                        <h3>Email</h3>
+                        <p class="lowercase">chyflowers@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="info-details">
+                        <h3>Phone Number</h3>
+                        <p>0911-111-1111</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-details">
+                        <h3>Our Location</h3>
+                        <p>Poblacion Takas, Cuartero, Capiz</p>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+
+    
+<!-- order form box -->
+        <div class="contact-form-card">
+            <h2>Send Us a Message</h2>
+            <p class="form-subtitle">Fill out the form below and we'll get back to you shortly.</p>
+
+            <form action="#" method="post">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name <span class="req">*</span></label>
+                        <input type="text" id="first-name" name="first_name" placeholder="Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last-name">Last Name <span class="req">*</span></label>
+                        <input type="text" id="last-name" name="last_name" placeholder="Last Name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="09123456789">
+                </div>
+
+                <div class="form-group">
+                    <label for="product-type">Product Type <span class="req">*</span></label>
+                    <select id="product-type" name="product_type" required>
+                        <option value="" disabled selected>Select a product type...</option>
+                        <option value="single-flower">Single Flower Bouquets</option>
+                        <option value="three-flowers">3 Flowers Bouquet</option>
+                        <option value="money-bouquet">Money Bouquets</option>
+                        <option value="graduation-bouquet">Graduation Bouquets</option>
+                        <option value="christmas-bouquet">Christmas Arrangements</option>
+                        <option value="undas-bouquet">Undas Arrangements</option>
+                        <option value="custom-other">Other Designs (Customised)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fulfillment-date">Fulfillment Date <span class="req">*</span></label>
+                    <input type="date" id="fulfillment-date" name="fulfillment_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="order-details">Order Details / Custom Request</label>
+                    <textarea id="order-details" name="order_details" rows="4" placeholder="List what you'd like — product names, colors, quantities, any special requests..."></textarea>
+                </div>
+
+                <p class="consent-note">
+                    By submitting this form, you agree that the information provided may be used to respond to your inquiry.
+                </p>
+
+                <button type="submit" class="submit-order-btn">
+                    Send My Order <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="contact-highlights">
+        <div class="highlight-box">
+            <div class="icon-circle">
+                <i class="far fa-clock"></i>
+            </div>
+            <div class="highlight-text">
+                <h4>Store Hours</h4>
+                <p>Open daily<br>9:00 AM – 5:30 PM</p>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <div class="icon-circle">
+                <i class="fas fa-truck"></i>
+            </div>
+            <div class="highlight-text">
+                <h4>Same Day Delivery</h4>
+                <p>For Iloilo to Capiz Area Only.<br>Contact us for availability.</p>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <div class="icon-circle">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <div class="highlight-text">
+                <h4>Special Requests</h4>
+                <p>For custom arrangements, events,<br>or bulk orders, send us a message.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- loc map -->
+    <div class="contact-map-banner">
+        <div class="map-overlay-content">
+            <h3>Find Us Here</h3>
+            <p>Poblacion Takas, Cuartero, Capiz<br>(Behind Cake Story - Cuartero Capiz Branch)</p>
+        </div>
+    </div>
+
+
+
+<!-- footer -->
+<section class="footer">
+    <div class="box-container">
+
+        <!--logo -->
+        <div class="box brand-box">
+            <a href="#home" class="footer-logo">
+                <img src="images/Logo01.jpg" alt="ChyFlowers Logo">
+            </a>
+        </div>
+
+        <div class="box">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="box">
+            <h3>Get In Touch</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Poblacion Takas, Cuartero, Capiz</p>
+            <p><i class="fas fa-phone"></i> 0950-235-3998</p>
+            <p><i class="fas fa-envelope"></i> chyflowers@gmail.com</p>
+            <div class="share">
+                <a href="https://www.facebook.com/share/18znKcUcBh/" class="fab fa-facebook-f" aria-label="Facebook"></a>
+                <a href="https://www.instagram.com/kiechy_13?jplx=bXkxdXV3Nm1jZGZ2" class="fab fa-instagram" aria-label="Instagram"></a>
+                <a href="#" class="fab fa-tiktok" aria-label="TikTok"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>Shop With Us</h3>
+            <a href="#">My Account</a>
+            <a href="#">FAQs</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+
+    <div class="credit"> &copy; 2026 ChyFlowers. Mayo's First Website <i class="fas fa-heart" style="color: #fa6f6f;"></i> </div>
+
+</section>
+</html>

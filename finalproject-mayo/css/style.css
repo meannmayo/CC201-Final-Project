@@ -1,0 +1,1728 @@
+:root{
+    --pink: #f364a9;
+}
+
+*{
+    margin: 0;padding: 0;
+    box-sizing:border-box;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    outline:none; border:none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition:all .2s linear;
+}
+
+html{
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    overflow-x: hidden;
+}
+
+section{
+    padding: 2rem 9%;
+}
+
+/* header */
+header{
+    position: fixed;
+    top:0; left:0; right:0;
+    background: #fff;
+    padding: 1rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+header .logo {
+    display: flex;
+    align-items: center;
+    width: 16rem;      /* Rectangular width */
+    height: 5rem;    /* Shorter height to crop top & bottom */
+    overflow: hidden;
+}
+header .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* Crops top and bottom without stretching */
+    object-position: center;
+    display: block;
+}
+header .logo span{
+    color: #ffffff;
+}
+header .home a{
+    color: #333;
+    font-size: 2rem;
+    font-weight: 500;
+    gap: 25px;
+    margin-left: 2rem;
+    text-decoration: none;
+    padding: 1.5rem 0;
+}
+header .navbar a{
+    font-size: 2rem;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 400;
+    padding: 0 1.5rem;
+    color: #666;
+}
+header .navbar a:hover{
+    color: #f51f71;
+}
+header .icons a{
+    color: #333;
+    font-size: 2.5rem;
+    margin-left: 1.5rem;
+}
+header .icons a:hover{
+    color: #f51f71;
+}
+header #toggler{
+    display: none;
+}
+header .fa-bars{
+    font-size: 3rem;
+    border-radius: .5rem;
+    color: #333;
+    padding: .5rem 1.5rem;
+    cursor: pointer;
+    border: .1rem solid #333;
+    display: none;
+}
+
+
+
+
+
+/* home */
+.home {
+    display: flex;
+    align-items: center;
+    min-height: 95vh;
+    padding-top: 8rem; /* Clears fixed header cleanly */
+    background-image: url('../images/homepage1.jpg');
+    background-size: cover;
+    background-position: right center;
+    background-position: top center; /* Keeps the bouquet on the right visible */
+    background-repeat: no-repeat;
+}
+.home .content {
+    max-width: 54rem;
+    text-align: left;
+}
+.home .content h3 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 6rem;
+    font-weight: 800;
+    color: #5a1836; /* Deep rose-burgundy editorial tone */
+    line-height: 1.15;
+    letter-spacing: .04rem;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+}
+.home .content p {
+    font-size: 1.55rem;
+    color: #6d5963;
+    padding: .4rem 0 1.4rem;
+    line-height: 1.75;
+    max-width: 44rem;
+    text-transform: none;
+}
+.home .btn {
+    display: inline-block;
+    margin-top: .8rem;
+    border-radius: 5rem;
+    background: var(--pink);
+    color: #fff;
+    padding: 1.1rem 3.4rem;
+    cursor: pointer;
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: .04rem;
+    box-shadow: 0 .6rem 1.8rem rgba(232, 67, 147, 0.22);
+}
+.home .btn:hover {
+    background: #c2185b;
+    transform: translateY(-2px);
+}
+
+
+
+
+/* shop by occasion */
+.occasion-section {
+    background: #fdf6f7;
+    padding: 6rem 9%;
+    text-align: center;
+}
+.occasion-header {
+    margin-bottom: 3.5rem;
+}
+.occasion-pill {
+    display: inline-block;
+    background: #e3969b;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .14rem;
+    text-transform: uppercase;
+    padding: .8rem 2.6rem;
+    border-radius: .6rem;
+    box-shadow: 0 .4rem 1.2rem rgba(227, 150, 155, 0.35);
+    margin-bottom: 1rem;
+}
+.occasion-subtitle {
+    font-size: 1.4rem;
+    color: #777;
+    text-transform: none;
+}
+.occasion-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 5 Horizontal Cards in a Row on Desktop */
+.occasion-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    width: 100%;
+    align-items: center;
+}
+.occasion-card {
+    background: #fff;
+    border-radius: 1.2rem;
+    padding: .8rem .8rem 1.4rem;
+    box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.occasion-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2.4rem rgba(232, 67, 147, 0.14);
+}
+/* Optional center/active card lift like the reference */
+.occasion-card.featured {
+    transform: scale(1.03);
+    box-shadow: 0 1rem 2.6rem rgba(0, 0, 0, .11);
+}
+.occasion-card.featured:hover {
+    transform: scale(1.03) translateY(-6px);
+}
+.occasion-img-box {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: .9rem;
+    overflow: hidden;
+    background: #fceef1;
+}
+.occasion-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s ease;
+}
+.occasion-card:hover .occasion-img-box img {
+    transform: scale(1.06);
+}
+.occasion-label {
+    margin-top: 1.2rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #555;
+    letter-spacing: .03rem;
+}
+
+/* Carousel Arrows */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3.8rem;
+    height: 3.8rem;
+    border-radius: 50%;
+    background: #e3969b;
+    color: #fff;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 .4rem 1rem rgba(0, 0, 0, .12);
+    transition: background .2s ease, transform .2s ease;
+}
+
+.carousel-arrow.prev-btn {
+    left: -1.9rem;
+}
+
+.carousel-arrow.next-btn {
+    right: -1.9rem;
+}
+
+.carousel-arrow:hover {
+    background: var(--pink);
+    transform: translateY(-50%) scale(1.06);
+}
+
+/* Dots */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .8rem;
+    margin-top: 2.6rem;
+}
+
+.carousel-dots .dot {
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background: #e5b8bf;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.carousel-dots .dot.active {
+    width: 2.2rem;
+    border-radius: 1rem;
+    background: #e3969b;
+}
+
+
+
+/* why chy flowers */
+.why-choose-section {
+    background: #ffffff;
+    padding: 7rem 9%;
+    text-align: center;
+    border-top: 1px solid #f6e1e6;
+}
+
+.why-header {
+    margin-bottom: 5rem;
+}
+
+.why-pill {
+    display: inline-block;
+    background: #e3969b;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .14rem;
+    text-transform: uppercase;
+    padding: .8rem 2.6rem;
+    border-radius: .6rem;
+    box-shadow: 0 .4rem 1.2rem rgba(227, 150, 155, 0.35);
+    margin-bottom: 1rem;
+}
+
+.why-subtitle {
+    font-size: 1.4rem;
+    color: #777;
+    text-transform: none;
+}
+
+
+.why-editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: left;
+}
+
+.why-item {
+    padding: 1rem 2.8rem;
+    border-right: 1px solid #f3d6df;
+    transition: transform .25s ease;
+}
+
+.why-item:first-child {
+    padding-left: 0;
+}
+
+.why-item:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.why-num {
+    display: block;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 4.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #f0c2cc;
+    margin-bottom: 1.6rem;
+    letter-spacing: .05rem;
+    transition: color .25s ease;
+}
+
+.why-item:hover .why-num {
+    color: #e3969b;
+}
+
+.why-item h3 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #5a1836;
+    margin-bottom: 1.1rem;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.why-item p {
+    font-size: 1.45rem;
+    color: #6d5963;
+    line-height: 1.75;
+    text-transform: none;
+}
+
+
+/* ff journey fb */
+.fb-journey-section {
+    background: #fdf6f7;
+    padding: 7rem 9%;
+    text-align: center;
+    border-top: 1px solid #f6e1e6;
+}
+
+.fb-header {
+    margin-bottom: 4.5rem;
+}
+
+.fb-pill {
+    display: inline-block;
+    background: #e3969b;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .14rem;
+    text-transform: uppercase;
+    padding: .8rem 2.6rem;
+    border-radius: .6rem;
+    box-shadow: 0 .4rem 1.2rem rgba(227, 150, 155, 0.35);
+    margin-bottom: 1rem;
+}
+
+.fb-subtitle {
+    font-size: 1.4rem;
+    color: #777;
+    text-transform: none;
+}
+
+/* Bento Layout */
+.fb-bento-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.4rem;
+    max-width: 112rem;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.fb-left-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.4rem;
+}
+
+.fb-right-col {
+    display: flex;
+}
+
+.fb-post-card {
+    display: block;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #f3d6df;
+    border-radius: 1.4rem;
+    padding: 1.2rem;
+    box-shadow: 0 .8rem 2.4rem rgba(90, 24, 54, 0.06);
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    overflow: hidden;
+}
+
+.fb-post-card:hover {
+    transform: translateY(-5px);
+    border-color: #e3969b;
+    box-shadow: 0 1.2rem 2.8rem rgba(232, 67, 147, 0.14);
+}
+
+.fb-post-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: .8rem;
+}
+
+/* Follow Button */
+.fb-cta-wrap {
+    margin-top: 4rem;
+}
+
+.fb-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--pink);
+    color: #fff;
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: .04rem;
+    padding: 1.2rem 3.2rem;
+    border-radius: 5rem;
+    box-shadow: 0 .6rem 1.8rem rgba(232, 67, 147, 0.22);
+    transition: background .25s ease, transform .25s ease;
+    text-transform: none;
+}
+
+.fb-follow-btn:hover {
+    background: #c2185b;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+/* products */
+.products {
+    background: #fff;
+    padding-top: 10rem;
+}
+
+/* product header */
+.products-editorial-header {
+    text-align: center;
+    max-width: 68rem;
+    margin: 1rem auto 3.5rem;
+}
+
+.products-eyebrow {
+    display: inline-block;
+    background: #e3969b;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: .14rem;
+    text-transform: uppercase;
+    padding: .7rem 2.2rem;
+    border-radius: .6rem;
+    box-shadow: 0 .4rem 1.2rem rgba(227, 150, 155, 0.3);
+    margin-bottom: 1.4rem;
+}
+
+.products-editorial-header h1 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 4.2rem;
+    font-weight: 700;
+    color: #5a1836;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    text-transform: none;
+}
+
+.products-editorial-header p {
+    font-size: 1.5rem;
+    color: #6d5963;
+    line-height: 1.7;
+    text-transform: none;
+}
+
+/* nav bar */
+.category-pill-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    padding: 2rem 0 3.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid #f3d6df;
+}
+
+.cat-pill {
+    display: inline-block;
+    padding: 1rem 2.4rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: .03rem;
+    color: #5a1836;
+    background: #fdf6f7;
+    border: 1px solid #f0c2cc;
+    border-radius: 5rem;
+    text-decoration: none;
+    text-transform: none;
+    transition: all .25s ease;
+}
+
+.cat-pill:hover {
+    background: #f9e4ea;
+    border-color: #e3969b;
+    transform: translateY(-2px);
+}
+
+.cat-pill.active {
+    background: #e3969b;
+    color: #ffffff;
+    border-color: #e3969b;
+    box-shadow: 0 .5rem 1.4rem rgba(227, 150, 155, 0.35);
+}
+
+.products .sub-heading {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #5a1836;
+    margin: 4.5rem 0 2rem 0;
+    padding-bottom: 1rem;
+    border-left: none;
+    padding-left: 0;
+    border-bottom: 1px solid #f3d6df;
+    text-transform: none;
+}
+
+.products .box .image-container img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+/* Grid Layouts */
+.box-container {
+    display: grid;
+    gap: 2rem;
+}
+
+.grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+
+.products .box-container .box {
+    position: relative; /* locks .product-overlay inside card */
+    background: transparent;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .08);
+    border: none;
+    padding: 0;
+}
+
+.products .box-container .box .image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4; /* fix */
+    overflow: hidden;
+    background: #fceef1;
+}
+
+.products .box-container .box .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform .35s ease;
+}
+
+.products .box-container .box:hover .image-container img {
+    transform: scale(1.05);
+}
+
+.products .box-container .box .image-container::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 42%;
+    background: linear-gradient(to top, rgba(25, 12, 20, 0.78), rgba(25, 12, 20, 0));
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* White Circle Heart Button sa top right sang photo */
+.products .box-container .box .favorite-btn {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 3.8rem;
+    height: 3.8rem;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 .3rem 1rem rgba(0, 0, 0, .14);
+    z-index: 3;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.products .box-container .box .favorite-btn i {
+    font-size: 1.6rem;
+    color: var(--pink);
+}
+
+.products .box-container .box .favorite-btn:hover {
+    transform: scale(1.08);
+    background: #fff5f8;
+}
+
+/* Bottom Overlay: name, price and shopping cart */
+.products .box-container .box .product-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+   padding: 2.2rem 1.4rem 1.2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    z-index: 2;
+}
+
+.products .box-container .box .overlay-info {
+    text-align: left;
+}
+
+.products .box-container .box .product-name {
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: .3rem;
+    text-shadow: 0 .2rem .6rem rgba(0, 0, 0, .35);
+}
+
+.products .box-container .box .price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ff9ecb;
+    line-height: 1.2;
+    text-shadow: 0 .2rem .6rem rgba(0, 0, 0, .35);
+}
+
+/* Shopping Cart Button over Photo */
+.products .box-container .box .cart-btn {
+    width: 3.8rem;
+    height: 3.8rem;
+    min-width: 3.8rem;
+    border-radius: .8rem;
+    background: var(--pink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 .3rem 1rem rgba(0, 0, 0, .2);
+    transition: background .2s ease, transform .2s ease;
+}
+
+.products .box-container .box .cart-btn:hover {
+    background: #c2185b;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+
+/* aboutpage */
+.about-highlights {
+    background: #fff8f9;
+    padding: 11rem 9% 6rem; /* ha?? */
+}
+
+.about-cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2rem;
+}
+
+.about-highlight-card {
+    background: #fceef1; 
+    border-radius: 1.4rem;
+    padding: 2.4rem 2.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    border: .1rem solid rgba(232, 67, 147, 0.12);
+    box-shadow: 0 .4rem 1.4rem rgba(0, 0, 0, .03);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.about-highlight-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 67, 147, 0.35);
+    box-shadow: 0 .8rem 2rem rgba(232, 67, 147, 0.1);
+}
+
+/* Circular Icon Badge */
+.about-icon-circle {
+    width: 4.8rem;
+    height: 4.8rem;
+    min-width: 4.8rem;
+    border-radius: 50%;
+    background: #f4b6c2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.about-highlight-card:hover .about-icon-circle {
+    background: var(--pink);
+    transform: scale(1.05);
+}
+
+/* Heading & Description Text */
+.about-card-text {
+    text-align: left;
+}
+
+.about-card-text h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #3a3a3a;
+    margin-bottom: .4rem;
+    line-height: 1.3;
+}
+
+.about-card-text p {
+    font-size: 1.4rem;
+    color: #666;
+    line-height: 1.55;
+    text-transform: none;
+}
+
+/* polariod design meet creator */
+.polaroid-creator-section {
+    background: #ffffff;
+    padding: 7.5rem 9%;
+    border-bottom: 1px solid #f6e1e6;
+}
+
+.polaroid-creator-container {
+    max-width: 106rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 5.5rem;
+    align-items: center;
+}
+
+/* Polaroid Card Frame */
+.polaroid-frame {
+    background: #ffffff;
+    padding: 1.6rem 1.6rem 2.6rem;
+    border-radius: .6rem;
+    border: 1px solid #f3d6df;
+    box-shadow: 0 1.2rem 3rem rgba(90, 24, 54, 0.1);
+    transform: rotate(-2deg);
+    transition: transform .3s ease, box-shadow .3s ease;
+    max-width: 36rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.polaroid-frame:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 0 1.6rem 3.4rem rgba(232, 67, 147, 0.14);
+}
+
+.polaroid-img-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #fdf6f7;
+    border-radius: .3rem;
+}
+
+.polaroid-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-caption {
+    margin-top: 1.8rem;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.55rem;
+    color: #5a1836;
+    text-transform: none;
+}
+
+.polaroid-bio {
+    text-align: left;
+}
+.creator-eyebrow {
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: .16rem;
+    text-transform: uppercase;
+    color: #e3969b;
+    margin-bottom: .8rem;
+}
+.polaroid-bio h2 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: #5a1836;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    text-transform: none;
+}
+.polaroid-bio p {
+    font-size: 1.5rem;
+    color: #6d5963;
+    line-height: 1.85;
+    margin-bottom: 1.6rem;
+    text-transform: none;
+}
+
+
+.creator-highlights {
+    list-style: none;
+    margin: 2.2rem 0;
+    padding: 1.8rem 2.2rem;
+    background: #fdf6f7;
+    border-left: 3px solid #e3969b;
+    border-radius: 0 1rem 1rem 0;
+}
+.creator-highlights li {
+    font-size: 1.45rem;
+    color: #6d5963;
+    line-height: 1.7;
+    margin-bottom: .6rem;
+    text-transform: none;
+}
+.creator-highlights li:last-child {
+    margin-bottom: 0;
+}
+.creator-highlights strong {
+    color: #5a1836;
+}
+.creator-sign {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 2.1rem !important;
+    font-weight: 700;
+    color: #5a1836 !important;
+    margin-top: 2rem;
+    margin-bottom: 0 !important;
+}
+/* schedule table */
+.about-schedule-wrapper {
+    margin-top: 4.5rem;
+}
+
+.about-schedule-wrapper .schedule-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.about-schedule-wrapper .schedule-header h3 {
+    font-size: 2.4rem;
+    color: #c2185b;
+    font-weight: 700;
+    margin-bottom: .4rem;
+}
+
+.about-schedule-wrapper .schedule-header p {
+    font-size: 1.4rem;
+    color: #666;
+    text-transform: none;
+}
+
+.table-box {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: .15rem solid #f4b6c2;
+    border-radius: 1.4rem;
+}
+
+.chy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.4rem;
+    text-align: left;
+}
+
+.chy-table thead {
+    background: #fceef2;
+    color: #c2185b;
+    border-bottom: .15rem solid #f4b6c2;
+}
+
+.chy-table th,
+.chy-table td {
+    padding: 1.4rem 2rem;
+    border-bottom: .1rem solid #fceef2;
+    color: #444;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+.chy-table th {
+    font-weight: 700;
+}
+
+.chy-table td:first-child {
+    font-weight: 600;
+    color: #3a3a3a;
+}
+
+.chy-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.chy-table tbody tr:hover {
+    background: #fff8fa;
+}
+
+
+
+
+
+
+
+/* contact pg */
+.contact-page {
+    background: #fff8f9;
+    padding: 11rem 0 0; /* Top space clears fixed header */
+}
+
+.contact-container {
+    width: 100%;
+    max-width: none; /* Removes the narrow center cap so it fills the side space */
+    margin: 0;
+    padding: 2rem 9% 5rem; /* Matches your standard 9% side spacing */
+    display: grid;
+    grid-template-columns: 1fr 1.35fr; /* Gives the order form card a bit more breathing room */
+    gap: 6rem;
+    align-items: start;
+}
+
+
+.contact-info {
+    padding-top: 2rem;
+}
+
+.contact-info h1 {
+    font-size: 4.2rem;
+    line-height: 1.15;
+    color: #3a3a3a;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+}
+
+.contact-info h1 span {
+    display: block;
+    color: var(--pink);
+}
+
+.contact-info .lead-text {
+    font-size: 1.5rem;
+    color: #666;
+    line-height: 1.75;
+    margin-bottom: 3.5rem;
+    text-transform: none;
+}
+
+.contact-info .info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+}
+
+.contact-info .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+/* Circular pink icons gamatch dapat footer */
+.contact-page .icon-circle {
+    width: 4.4rem;
+    height: 4.4rem;
+    min-width: 4.4rem;
+    border-radius: 50%;
+    background: #f4b6c2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+}
+
+.contact-info .info-details h3 {
+    font-size: 1.7rem;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+
+.contact-info .info-details p {
+    font-size: 1.45rem;
+    color: #666;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+/* order form */
+.contact-form-card {
+    background: #fff;
+    border: .2rem solid #e84393; /* Popping deeper pink outline */
+    border-radius: 1.4rem;
+    padding: 3.5rem 4rem;
+    box-shadow: 0 .8rem 2.4rem rgba(232, 67, 147, 0.1);
+}
+
+.contact-form-card h2 {
+    font-size: 2.8rem;
+    color: #c2185b; /* Distinct deeper rose/pink shade */
+    font-weight: 700;
+    margin-bottom: .6rem;
+}
+
+.contact-form-card .form-subtitle {
+    font-size: 1.4rem;
+    color: #777;
+    margin-bottom: 2.4rem;
+    text-transform: none;
+}
+
+.contact-form-card .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+}
+
+.contact-form-card .form-group {
+    margin-bottom: 1.8rem;
+}
+
+.contact-form-card label {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: .6rem;
+    text-transform: uppercase;
+    letter-spacing: .04rem;
+}
+
+.contact-form-card label .req {
+    color: var(--pink);
+}
+
+.contact-form-card input,
+.contact-form-card select,
+.contact-form-card textarea {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    font-size: 1.4rem;
+    color: #333;
+    background: #fff;
+    border: .15rem solid #f2b5c8;
+    border-radius: .8rem;
+    text-transform: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.contact-form-card input:focus,
+.contact-form-card select:focus,
+.contact-form-card textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 .3rem rgba(232, 67, 147, 0.12);
+}
+
+.contact-form-card textarea {
+    resize: vertical;
+    min-height: 10rem;
+}
+
+.contact-form-card .consent-note {
+    font-size: 1.2rem;
+    color: #888;
+    margin: .5rem 0 2rem;
+    text-transform: none;
+}
+
+.submit-order-btn {
+    width: 100%;
+    padding: 1.4rem 2rem;
+    background: var(--pink);
+    color: #fff;
+    font-size: 1.55rem;
+    font-weight: 700;
+    border-radius: .8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    text-transform: capitalize;
+    transition: background .2s, transform .15s;
+}
+
+.submit-order-btn:hover {
+    background: #c2185b;
+    transform: translateY(-2px);
+}
+
+/* Bottom Service Highlights Strip */
+.contact-highlights {
+    background: #fae6ea;
+    padding: 3.5rem 9%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    border-top: .1rem solid rgba(232, 67, 147, 0.12);
+}
+
+.contact-highlights .highlight-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* basta seperator line */
+.contact-highlights .highlight-box:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -1.25rem;
+    top: 10%;
+    height: 80%;
+    width: .1rem;
+    background: rgba(232, 67, 147, 0.25);
+}
+
+.contact-highlights .highlight-text h4 {
+    font-size: 1.65rem;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+
+.contact-highlights .highlight-text p {
+    font-size: 1.35rem;
+    color: #666;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+
+
+
+
+/* location map */
+.contact-map-banner {
+    width: 100%;
+    height: 70rem; /* Adjust slightly up or down to tune how much of the top BPI area is cut */
+    background-image: url('../images/map.jpg');
+    background-size: cover;
+    background-position: bottom center; /* Keeps bottom Chy Flowers area intact, trims top BPI area */
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 4rem 9%;
+    position: relative;
+}
+
+.contact-map-banner .map-overlay-content {
+    max-width: 36rem;
+    text-align: left;
+    margin-bottom: 4rem; /* Keeps text nicely in the open left space above the bottom edge */
+}
+
+.contact-map-banner .map-overlay-content h3 {
+    font-size: 3.2rem;
+    color: #c2185b;
+    font-weight: 700;
+    margin-bottom: .8rem;
+}
+
+.contact-map-banner .map-overlay-content p {
+    font-size: 1.55rem;
+    color: #444;
+    line-height: 1.65;
+    font-weight: 500;
+    text-transform: none;
+}
+
+
+
+
+/*footer starts*/
+.footer {
+    background: #fdf2f4; /* Soft blush background like reference */
+    padding: 5rem 9% 2.5rem;
+    border-top: .1rem solid rgba(0, 0, 0, .06);
+}
+
+.footer .box-container {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 3rem;
+}
+
+.footer .box .footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.footer .box .footer-logo img {
+    height: 15rem;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.footer .box .footer-logo span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--pink);
+    text-transform: none;
+    line-height: 1.2;
+}
+
+.footer .box p {
+    font-size: 1.4rem;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: .8rem;
+    text-transform: none;
+}
+
+.footer .box p i {
+    color: var(--pink);
+    margin-right: .6rem;
+    width: 1.6rem;
+}
+
+.footer .box h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: .08rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer .box a {
+    display: block;
+    font-size: 1.4rem;
+    color: #666;
+    padding: .5rem 0;
+    text-transform: none;
+}
+
+.footer .box a:hover {
+    color: var(--pink);
+    padding-left: .4rem;
+}
+
+/* social icons */
+.footer .box .share {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+/* Social icons in boxes */
+.footer .box .share a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.8rem;
+    width: 3.8rem;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    color: #fff;
+    background: #f4b6c2;
+    border: none;
+    padding: 0;
+}
+
+.footer .box .share a:hover {
+    background: var(--pink);
+    color: #fff;
+    padding-left: 0;
+    transform: translateY(-2px);
+}
+
+.footer .credit {
+    text-align: center;
+    border-top: .1rem solid rgba(0,0,0,.1);
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.footer .credit span {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+
+header #toggler {
+    display: none;
+}
+
+header .fa-bars {
+    font-size: 3rem;
+    color: #333;
+    cursor: pointer;
+    display: none; /* Hidden by default on desktop */
+}
+
+
+
+
+
+
+/* media */
+@media (max-width:991px){
+    html{
+        font-size: 55%;
+    }
+    header{
+        padding: 2rem;
+    }
+}
+
+@media (max-width:768px){
+    header .fa-bars{
+        display: block;
+    }
+    header .navbar{
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #fff;
+        border-top: .1rem solid rgba(0,0,0,.1);
+        transition: .2s linear;
+    }
+    header #toggler:checked ~ .navbar{
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    header .navbar a{
+        margin: 1.5rem;
+        padding: 1.5rem;
+        background: #f6f6f6;
+        border: .1rem solid rgba(0,0,0,.1);
+        font-size: 2rem;
+        display: block ;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Show hamburger button on mobile */
+    header .fa-bars {
+        display: block;
+    }
+
+    /* Hide navbar by default */
+    header .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff8f9;
+        border-top: .1rem solid rgba(232, 67, 147, 0.2);
+        border-bottom: .15rem solid rgba(232, 67, 147, 0.2);
+        box-shadow: 0 .8rem 2rem rgba(0, 0, 0, 0.08);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); /* Hidden/collapsed */
+        transition: clip-path .3s ease-in-out;
+    }
+
+    /* Slide navbar open when hamburger is clicked */
+    header #toggler:checked ~ .navbar {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Change hamburger to "X" */
+    header #toggler:checked + .fa-bars::before {
+        content: "\f00d"; /* Font Awesome X (times/xmark) icon */
+        color: var(--pink);
+    }
+
+    header .navbar a {
+        margin: 1.2rem 2rem;
+        padding: 1.2rem 1.6rem;
+        background: #fff;
+        border: .1rem solid #f4b6c2;
+        border-radius: .8rem;
+        display: block;
+        font-size: 1.6rem;
+    }
+
+    header .navbar a:hover {
+        background: var(--pink);
+        color: #fff;
+    }
+}
+
+@media (max-width:450px){
+    html{
+        font-size: 50%;
+    }
+}
+
+
+/* home fixxxx */
+@media (max-width: 991px) {
+    .home {
+        background-position: 70% center;
+    }
+
+    .home .content h3 {
+        font-size: 4.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .home {
+        align-items: flex-end;
+        padding-bottom: 5rem;
+        background-position: center top;
+        background-size: contain;
+        background-color: #fdf2f5; /* Matches the soft pink backdrop of homepage1.jpg */
+        min-height: auto;
+        padding-top: 10rem;
+    }
+
+    .home .content {
+        max-width: 100%;
+        text-align: center;
+        margin-top: 22rem;
+    }
+
+    .home .content p {
+        margin: 0 auto 1rem;
+    }
+
+    .home .content h3 {
+        font-size: 3.8rem;
+    }
+}
+
+
+@media (max-width: 1100px) {
+    .occasion-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .occasion-card.featured {
+        transform: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .occasion-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.4rem;
+    }
+    .carousel-arrow.prev-btn {
+        left: -.8rem;
+    }
+    .carousel-arrow.next-btn {
+        right: -.8rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .occasion-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 991px) {
+    .about-cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .about-highlights {
+        padding: 10rem 5% 5rem;
+    }
+
+    .about-cards-container {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+    }
+
+    .about-highlight-card {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .chy-table th,
+    .chy-table td {
+        padding: 1.1rem 1.4rem;
+        font-size: 1.3rem;
+    }
+}
+
+
+@media (max-width: 850px) {
+    .polaroid-creator-container {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+
+    .polaroid-frame {
+        transform: rotate(0deg);
+    }
+}
+
+@media (max-width: 991px) {
+    .why-editorial-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem 0;
+    }
+
+    .why-item:nth-child(2) {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .why-item:nth-child(3) {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .why-editorial-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .why-item {
+        padding: 0 0 2.5rem 0;
+        border-right: none;
+        border-bottom: 1px solid #f3d6df;
+    }
+
+    .why-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .fb-bento-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+@media (max-width: 991px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+
+    .contact-highlights {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+
+    .contact-highlights .highlight-box {
+        justify-content: flex-start;
+    }
+
+    .contact-highlights .highlight-box:not(:last-child)::after {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .contact-form-card {
+        padding: 2.5rem 2rem;
+    }
+
+    .contact-form-card .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-info h1 {
+        font-size: 3.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-map-banner {
+        height: auto;
+        min-height: 34rem;
+        background-position: 62% bottom;
+        align-items: flex-start;
+        padding: 3rem 5%;
+    }
+
+    .contact-map-banner .map-overlay-content {
+        margin-bottom: 0;
+        background: rgba(255, 255, 255, 0.82);
+        padding: 1.5rem 2rem;
+        border-radius: 1rem;
+    }
+
+    .contact-map-banner .map-overlay-content h3 {
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-map-banner {
+        min-height: 36rem;
+        padding: 3rem 5%;
+        background-position: 65% center; /* Keeps the Chy Flowers pin visible on smaller screens */
+    }
+
+    .contact-map-banner .map-overlay-content {
+        background: rgba(255, 255, 255, 0.78);
+        padding: 1.5rem 2rem;
+        border-radius: 1rem;
+        backdrop-filter: blur(4px);
+    }
+
+    .contact-map-banner .map-overlay-content h3 {
+        font-size: 2.4rem;
+    }
+}

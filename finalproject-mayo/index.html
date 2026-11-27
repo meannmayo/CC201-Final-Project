@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IF-edge">
+    <meta name="viewport" content=width-device-width, initial-scale=1.0">
+    <title> final project website - home</title>
+
+    <!-- font link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css"   
+
+    <!-- Editorial Serif Font for Home Heading -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head> 
+
+
+<body>
+    <!-- header starts -->
+    <header>
+        <!-- mobile menu and hamburger label-->
+        <input type="checkbox" name="" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+
+        <a href="#" class="logo">
+            <img src="images/Logo.jpg" alt="ChyFlowers Logo">
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="icons">
+            <a href="#" class="fas fa-heart"></a>
+            <a href="#" class="fas fa-shopping-cart"></a>
+            <a href="#" class="fas fa-user"></a>
+        </div>
+    </header>
+    <!-- header ends -->
+
+
+<!-- home -->
+<section class="home" id="home">
+    <div class="content">
+        <h3>Everlasting Bloom</h3>
+        <p>Thoughtfully handcrafted fuzzy wire flowers, made to brighten someone's day and make every moment special.</p>
+        <a href="products.html#products" class="btn">Shop Now</a>
+    </div>
+</section>
+
+
+<!-- shop by occasion -->
+<section class="occasion-section" id="occasions">
+    <div class="occasion-header">
+        <span class="occasion-pill">Shop By Occasion</span>
+        <p class="occasion-subtitle">Thoughtful arrangements crafted for every celebration and remembrance.</p>
+    </div>
+
+    <div class="occasion-carousel-wrapper">
+        <button type="button" class="carousel-arrow prev-btn" aria-label="Previous occasion">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="occasion-grid" id="occasionGrid">
+        
+            <a href="products.html#products" class="occasion-card">
+                <div class="occasion-img-box">
+                    <img src="images/red-evelopes.jpg" alt="Birthday Flowers">
+                </div>
+                <div class="occasion-label">- Birthday -</div>
+            </a>
+
+            <a href="products.html#products" class="occasion-card">
+                <div class="occasion-img-box">
+                    <img src="images/3red.jpg" alt="Anniversary Flowers">
+                </div>
+                <div class="occasion-label">- Anniversary -</div>
+            </a>
+
+            <a href="products.html#products" class="occasion-card">
+                <div class="occasion-img-box">
+                    <img src="images/3blue.jpg" alt="Graduation Flowers">
+                </div>
+                <div class="occasion-label">- Graduation -</div>
+            </a>
+
+            <a href="products.html#products" class="occasion-card">
+                <div class="occasion-img-box">
+                    <img src="images/xmas.jpg" alt="Christmas Flowers">
+                </div>
+                <div class="occasion-label">- Christmas -</div>
+            </a>
+
+            <a href="products.html#products" class="occasion-card">
+                <div class="occasion-img-box">
+                    <img src="images/undas.jpg" alt="Undas Flowers">
+                </div>
+                <div class="occasion-label">- Undas -</div>
+            </a>
+        </div>
+
+        <button type="button" class="carousel-arrow next-btn" aria-label="Next occasion">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Dot Indicators (5 dots for the 5 occasions) -->
+    <div class="carousel-dots" id="occasionDots">
+        <button type="button" class="dot" data-index="0" aria-label="Birthday"></button>
+        <button type="button" class="dot" data-index="1" aria-label="Anniversary"></button>
+        <button type="button" class="dot active" data-index="2" aria-label="Graduation"></button>
+        <button type="button" class="dot" data-index="3" aria-label="Christmas"></button>
+        <button type="button" class="dot" data-index="4" aria-label="Undas"></button>
+    </div>
+</section>
+
+<script>
+    const grid = document.getElementById('occasionGrid');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    const dots = document.querySelectorAll('#occasionDots .dot');
+    let current = 2;
+
+    function updateDots(step) {
+        dots[current].classList.remove('active');
+        current = (current + step + dots.length) % dots.length;
+        dots[current].classList.add('active');
+    }
+
+    // Left button (<) moves cards to the left
+    prevBtn.onclick = () => {
+        grid.appendChild(grid.firstElementChild);
+        updateDots(-1);
+    };
+
+    // Right button (>) moves cards to the right
+    nextBtn.onclick = () => {
+        grid.prepend(grid.lastElementChild);
+        updateDots(1);
+    };
+</script>
+
+<!-- why chyflowers? -->
+<section class="why-choose-section" id="why-choose">
+    <div class="why-header">
+        <span class="why-pill">Why Choose ChyFlowers?</span>
+        <p class="why-subtitle">Thoughtful craftsmanship and lasting charm woven into every stem.</p>
+    </div>
+
+    <div class="why-editorial-grid">
+        <div class="why-item">
+            <span class="why-num">01</span>
+            <h3>Handmade with Care</h3>
+            <p>Every flower is carefully crafted by hand, twisting each fuzzy wire petal with patience and love.</p>
+        </div>
+
+        <div class="why-item">
+            <span class="why-num">02</span>
+            <h3>Long-Lasting Beauty</h3>
+            <p>Flowers that can be enjoyed for years as timeless keepsakes without wilting like fresh blooms.</p>
+        </div>
+
+        <div class="why-item">
+            <span class="why-num">03</span>
+            <h3>Unique Designs</h3>
+            <p>Creative and colorful arrangements thoughtfully styled to celebrate every special occasion.</p>
+        </div>
+
+        <div class="why-item">
+            <span class="why-num">04</span>
+            <h3>Made Just for You</h3>
+            <p>Personalized bouquet arrangements tailored to your preferred colors, flowers, and budget.</p>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- follow our journey fb -->
+<section class="fb-journey-section" id="social-journey">
+    <div class="fb-header">
+        <span class="fb-pill">A Little More of ChyFlowers</span>
+        <p class="fb-subtitle">Recent orders, custom creations, and snapshots from our crafting table.</p>
+    </div>
+
+    <div class="fb-bento-grid">
+
+        <div class="fb-left-stack">
+            <a href="https://www.facebook.com/share/p/1D9v5L7AUs/" target="_blank" rel="noopener" class="fb-post-card">
+                <img src="images/hp02.jpg.png" alt="Shades of blue fuzzy wire bouquet order">
+            </a>
+
+            <a href="https://www.facebook.com/share/p/1H1aKWBd9Q/" target="_blank" rel="noopener" class="fb-post-card">
+                <img src="images/hp01.png" alt="Floral basket and wreath arrangement order">
+            </a>
+        </div>
+
+        <div class="fb-right-col">
+            <a href="https://www.facebook.com/share/p/1TFFeLq5bd/" target="_blank" rel="noopener" class="fb-post-card">
+                <img src="images/hp03.jpg.png" alt="Custom pink money bouquet order">
+            </a>
+        </div>
+    </div>
+
+    <div class="fb-cta-wrap">
+        <a href="https://www.facebook.com/share/18znKcUcBh/" target="_blank" rel="noopener" class="fb-follow-btn">
+            <i class="fab fa-facebook-f"></i> Follow Us on Facebook
+        </a>
+    </div>
+</section>
+
+</body>
+
+
+
+<!-- footer -->
+<section class="footer">
+    <div class="box-container">
+
+        <!--logo -->
+        <div class="box brand-box">
+            <a href="#home" class="footer-logo">
+                <img src="images/Logo01.jpg" alt="ChyFlowers Logo">
+            </a>
+        </div>
+
+        <div class="box">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="box">
+            <h3>Get In Touch</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Poblacion Takas, Cuartero, Capiz</p>
+            <p><i class="fas fa-phone"></i> 0950-235-3998</p>
+            <p><i class="fas fa-envelope"></i> chyflowers@gmail.com</p>
+            <div class="share">
+                <a href="https://www.facebook.com/share/18znKcUcBh/" class="fab fa-facebook-f" aria-label="Facebook"></a>
+                <a href="https://www.instagram.com/kiechy_13?jplx=bXkxdXV3Nm1jZGZ2" class="fab fa-instagram" aria-label="Instagram"></a>
+                <a href="#" class="fab fa-tiktok" aria-label="TikTok"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>Shop With Us</h3>
+            <a href="#">My Account</a>
+            <a href="#">FAQs</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+
+    <div class="credit"> &copy; 2026 ChyFlowers. Mayo's First Website <i class="fas fa-heart" style="color: #fa6f6f;"></i> </div>
+
+</section>
+</html>
